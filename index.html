@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maasstery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.97); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .animate-fade-in-up {
+            opacity: 0;
+            animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .animate-fade-in {
+            opacity: 0;
+            animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .animate-scale-in {
+            opacity: 0;
+            animation: scaleIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .delay-0 { animation-delay: 0ms; }
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+        .delay-400 { animation-delay: 400ms; }
+
+        .text-balance { text-wrap: balance; }
+        .text-pretty { text-wrap: pretty; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .animate-fade-in-up, .animate-fade-in, .animate-scale-in {
+                animation: none;
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        body {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+    </style>
+</head>
+<body class="bg-[#f5f5f5] text-black font-sans h-screen w-full overflow-hidden relative selection:bg-black selection:text-white">
+
+    <!-- Abstract Graphic (CSS Recreation for better cohesion) -->
+    <div class="absolute top-0 right-0 w-[49%] h-[53%] z-0 bg-[#0a192f] overflow-hidden animate-scale-in delay-400 origin-top-right">
+        <!-- Left bands -->
+        <div class="absolute top-0 left-0 w-[2%] h-full bg-[#8abce0]"></div>
+        <div class="absolute top-0 left-[2%] w-[2%] h-full bg-[#6ba4c8]"></div>
+        <div class="absolute top-0 left-[4%] w-[2%] h-full bg-[#4a84a8]"></div>
+        <div class="absolute top-0 left-[6%] w-[2%] h-full bg-[#2a6488]"></div>
+        <div class="absolute top-0 left-[8%] w-[2%] h-full bg-[#0a4468]"></div>
+        
+        <!-- Bottom bands -->
+        <div class="absolute bottom-0 left-0 w-full h-[2%] bg-[#8abce0]"></div>
+        <div class="absolute bottom-[2%] left-0 w-full h-[2%] bg-[#6ba4c8]"></div>
+        <div class="absolute bottom-[4%] left-0 w-full h-[2%] bg-[#4a84a8]"></div>
+        <div class="absolute bottom-[6%] left-0 w-full h-[2%] bg-[#2a6488]"></div>
+        <div class="absolute bottom-[8%] left-0 w-full h-[2%] bg-[#0a4468]"></div>
+
+        <!-- Dark horizontal lines -->
+        <div class="absolute top-[22%] left-0 w-full h-[1.5%] bg-[#030812]"></div>
+        <div class="absolute top-[52%] left-0 w-full h-[1.5%] bg-[#030812]"></div>
+        <div class="absolute top-[82%] left-0 w-full h-[1.5%] bg-[#030812]"></div>
+    </div>
+
+    <!-- Main Content Container -->
+    <div class="relative z-10 w-full h-full p-10 md:p-12 flex flex-col justify-between">
+        
+        <!-- Top Section: Logo & Nav -->
+        <div class="flex w-full">
+            <!-- Logo -->
+            <div class="w-[23%] animate-fade-in delay-0">
+                <a href="#" class="inline-flex items-center text-[44px] font-black tracking-tighter leading-none hover:opacity-80 transition-opacity duration-200">
+                    Maass
+                    <span class="bg-[#0ea5e9] text-white w-[22px] h-[38px] flex items-center justify-center mx-[2px] relative top-[-1px]">
+                        <span class="text-[42px] leading-none absolute top-[5px]">*</span>
+                    </span>
+                    tery
+                </a>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="w-[27%] animate-fade-in delay-100 mt-2">
+                <ul class="text-[15px] font-bold leading-[1.3] tracking-tight flex flex-col gap-[2px]">
+                    <li class="relative flex items-center">
+                        <span class="absolute -left-[16px] text-[20px] text-[#0ea5e9] leading-none top-[-2px]">&bull;</span>
+                        <a href="#" class="hover:text-[#0ea5e9] transition-colors duration-200">Frameworks</a>
+                    </li>
+                    <li class="relative flex items-center">
+                        <a href="#" class="hover:text-[#0ea5e9] transition-colors duration-200">Systems</a>
+                    </li>
+                    <li class="relative flex items-center">
+                        <a href="#" class="hover:text-[#0ea5e9] transition-colors duration-200">Academy</a>
+                    </li>
+                    <li class="relative flex items-center">
+                        <a href="#" class="hover:text-[#0ea5e9] transition-colors duration-200">Contact</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- Middle Section: Main Text -->
+        <div class="absolute top-[35%] left-[23%] w-[45%] max-w-2xl animate-fade-in-up delay-200">
+            <h1 class="text-4xl md:text-5xl font-black text-balance leading-tight tracking-tight mb-5">Scale beyond the manual hustle.</h1>
+            <p class="text-[17px] text-[#475569] leading-relaxed tracking-tight text-pretty mb-6">
+                Maasstery delivers business freedom via a modular ecosystem of pricing frameworks, sales funnels, and client acquisition systems. We help coaches and consultants capture the market and build recurring revenue.
+            </p>
+            <p class="text-[17px] text-[#475569] leading-relaxed tracking-tight text-pretty mb-8">
+                Replace guru hype with rigorous, data-backed business architecture—leveraging Thomas Maaß's pattern recognition from scaling thousands of creator businesses.
+            </p>
+            <a href="#" class="inline-block bg-[#0ea5e9] text-white font-bold px-6 py-3 rounded hover:opacity-90 transition-colors duration-200 active:scale-[0.97] shadow-sm">
+                Explore the Ecosystem
+            </a>
+        </div>
+
+        <!-- Bottom Section: Footer -->
+        <div class="flex justify-between items-end w-full animate-fade-in delay-300 pb-1">
+            <!-- Left Footer Text -->
+            <div class="w-1/3 text-[13px] text-[#475569] font-bold tracking-tight text-left">
+                Pragmatic, data-backed frameworks. No hype.
+            </div>
+
+            <!-- Center Footer Text -->
+            <div class="w-1/3 text-center text-[13px] text-[#475569] font-bold tracking-tight">
+                &copy; 2025 Maasstery Ecosystem
+            </div>
+
+            <!-- Right Footer Logo -->
+            <div class="w-1/3 flex flex-col items-end justify-end leading-none text-right">
+                <span class="text-[22px] font-black tracking-tighter">maass</span>
+                <span class="text-[11px] font-bold text-[#0ea5e9] tracking-tight mt-[2px]">tery</span>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
